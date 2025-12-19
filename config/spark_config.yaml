@@ -1,0 +1,23 @@
+# Spark Configuration
+# TODO: Configure Spark settings for streaming and batch jobs
+
+spark:
+  app:
+    name: "ai-ready-data-platform"
+  
+  streaming:
+    checkpoint_location: "s3a://lakehouse/checkpoints"
+    trigger_interval: "10 seconds"
+    max_offsets_per_trigger: 10000
+  
+  iceberg:
+    catalog: "spark_catalog"
+    catalog_impl: "org.apache.iceberg.spark.SparkCatalog"
+    warehouse: "s3a://lakehouse/warehouse"
+  
+  minio:
+    endpoint: "http://minio:9000"
+    access_key: "minioadmin"
+    secret_key: "minioadmin"
+    path_style_access: true
+

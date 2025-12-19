@@ -1,0 +1,21 @@
+# Kafka Configuration
+# TODO: Configure Kafka settings
+
+kafka:
+  bootstrap_servers: "localhost:9092"
+  
+  topics:
+    events: "user-events"
+    transactions: "transactions"
+    iot_data: "iot-sensors"
+  
+  consumer:
+    group_id: "spark-streaming-group"
+    auto_offset_reset: "earliest"
+    enable_auto_commit: false
+  
+  producer:
+    acks: "all"
+    retries: 3
+    max_in_flight_requests_per_connection: 1
+
